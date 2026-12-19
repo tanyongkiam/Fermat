@@ -17,8 +17,7 @@
 (* These files are loaded with type_invention_error off.                     *)
 (* FLT/dedekind_zeta.ml uses Z as a variable, so the constant Z is hidden    *)
 (* while they load, if it exists; discriminant_bound.ml needs                *)
-(* Library/agm.ml's AGM and AGM_2, so agm.ml is reloaded under its own       *)
-(* settings and the bindings are restored afterwards.                        *)
+(* Library/agm.ml, which is loaded first under num priority.                 *)
 (* ========================================================================= *)
 
 (* The common needs lines of the files on elliptic curves, and the priority  *)
@@ -27,24 +26,20 @@ needs "Elliptic/elliptic_base.ml";;
 
 needs "Elliptic/ecoddtame.ml";;
 needs "Elliptic/ecformalw.ml";;
-let ecdensity_AGM = AGM and ecdensity_AGM_2 = AGM_2;;
 let ecdensity_iface = !the_interface;;
 let ecdensity_tie = !type_invention_error;;
 let ecdensity_zhide = not(is_hidden "Z");;
 type_invention_error := false;;
 prioritize_num();;
-loadt "Library/agm.ml";;
+(* Upstream: loadt "Library/agm.ml", with the caller's AGM and AGM_2 saved   *)
+(* before and rebound after, and agm.ml then removed from loaded_files.      *)
+needs "Library/agm.ml";;
 the_interface := ecdensity_iface;;
 if ecdensity_zhide then hide_constant "Z";;
 needs "FLT/galrepfrob.ml";;
 needs "FLT/discriminant_bound.ml";;
 if ecdensity_zhide then unhide_constant "Z";;
 type_invention_error := ecdensity_tie;;
-let AGM = ecdensity_AGM and AGM_2 = ecdensity_AGM_2;;
-(* Library/agm.ml's AGM and AGM_2 are unbound again, so forget that agm.ml   *)
-(* was loaded: a later needs "Library/agm.ml" (as in 100/dirichlet.ml) then  *)
-(* loads it again and gets the bindings it expects.                          *)
-loaded_files := filter (fun (b,_) -> b <> "agm.ml") !loaded_files;;
 
 (* This file's body runs under prioritize_real() and type_invention_error := *)
 (* true, with the caller's interface and flag saved here and restored at the *)

@@ -1,3 +1,5 @@
+**Disclaimer:** This is a fork of the [HOL Light proof](https://github.com/hol-light-family/Fermat) with small edits for loading it on [Candle](https://github.com/CakeML/candle). These edits are rebased directly onto upstream and force-pushed, so please do not rely on the commit history.
+
 # Fermat's Last Theorem in HOL Light
 
 A formal proof of Fermat's Last Theorem in

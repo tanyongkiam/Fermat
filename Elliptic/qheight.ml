@@ -26,12 +26,12 @@ type_invention_error := true;;
 
 (* floor.ml (rational numbers) does not load with type_invention_error. *)
 
-let () =
-  let tie = !type_invention_error in
-  type_invention_error := false;
-  (try needs "Library/floor.ml"
-   with e -> type_invention_error := tie; raise e);
-  type_invention_error := tie;;
+(* Upstream: one phrase, let () = ..., which also restores
+   type_invention_error when needs fails. *)
+let qheight_floor_tie = !type_invention_error;;
+type_invention_error := false;;
+needs "Library/floor.ml";;
+type_invention_error := qheight_floor_tie;;
 
 let RATIONAL_REAL_OF_INT = prove
  (`!n. rational(real_of_int n)`,
