@@ -1106,6 +1106,9 @@ let ec_fat_hyps =
     try map find_th (conjuncts(instantiate i bpat))
     with Failure _ -> failwith "ec_fat_hyps: basic hypotheses missing";;
 
+let fail_on tm =
+  failwith ("EC_FAT_RULE: no value for "^string_of_term tm);;
+
 let EC_FAT_RULE_AT =
   let epat = `(f:A ring,a1:A,a2:A,a3:A,a4:A,a6:A),(x0:A,y0:A)`
   and zpat = `ring_0(f:A ring)`
@@ -1132,8 +1135,7 @@ let EC_FAT_RULE_AT =
                         (match snd(strip_comb c) with
                            [e';p';_;_] -> e' = e && p' = ptm
                          | _ -> false)) ths in
-    let fail_on tm =
-      failwith ("EC_FAT_RULE: no value for "^string_of_term tm) in
+    (* Upstream: fail_on is defined here, as a local let. *)
     let rec rule tm =
       try find (fun th -> rand(rator(concl th)) = tm) atoms
       with Failure _ ->
